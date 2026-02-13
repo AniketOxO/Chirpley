@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Request Received — CHIRPLEY</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body{font-family: Arial, sans-serif;background: linear-gradient(180deg,#fff6f4,#ffe8d6);color:#333}
+    .wrap{max-width:760px;margin:6rem auto;padding:2.6rem;background:#fff;border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,0.08);text-align:center}
+    .badge{display:inline-block;padding:10px 16px;border-radius:40px;background:linear-gradient(90deg,#FF7B6B,#FF5A4A);color:#fff;font-weight:900;margin-bottom:18px}
+    h1{color:#FF4545;margin-bottom:6px}
+    .muted{color:#666}
+    .details{margin-top:18px;text-align:left;padding:18px;border-radius:10px;background:#fff7f6;border:1px solid rgba(255,90,74,0.04)}
+    .cta{display:inline-block;margin-top:20px;padding:12px 28px;border-radius:40px;background:#FF4545;color:#fff;font-weight:900;text-decoration:none}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="badge">Request Submitted</div>
+    <h1>Thanks — we received your request</h1>
+    <div class="muted">Our sales team will review your details and reach out within one business day.</div>
+
+    <div id="details" class="details">Loading details…</div>
+
+    <a href="index.html" class="cta">Back to CHIRPLEY</a>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id') || 'REQ' + Math.random().toString(36).slice(2,8).toUpperCase();
+    const company = params.get('company') || '—';
+    const email = params.get('email') || '—';
+    const plan = params.get('plan') || 'Enterprise';
+
+    const el = document.getElementById('details');
+    el.innerHTML = `
+      <div style="display:flex;justify-content:space-between;font-weight:900"><div>Request ID</div><div>${id}</div></div>
+      <div style="display:flex;justify-content:space-between;margin-top:8px"><div>Company</div><div>${escapeHtml(company)}</div></div>
+      <div style="display:flex;justify-content:space-between;margin-top:8px"><div>Contact</div><div>${escapeHtml(email)}</div></div>
+      <div style="display:flex;justify-content:space-between;margin-top:8px"><div>Plan</div><div>${escapeHtml(plan)}</div></div>
+      <div style="margin-top:12px;color:#666">We'll email you a confirmation and next steps.</div>
+    `;
+
+    function escapeHtml(s){ return String(s).replace(/[&<>"']/g, (c)=> ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"})[c]); }
+  </script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sign up — CHIRPLEY</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Inline fallback for auth page styling (keeps pages styled if external CSS fails) */
+    :root{ --brand:#FF4545; }
+    body{ font-family: Arial, sans-serif; background: linear-gradient(180deg,#FFF8F6,#FFEDE8); color:#333; }
+    .auth-split{ min-height:100vh; display:flex; align-items:center; justify-content:center; padding:3rem 1rem; }
+    .auth-side{ display:flex; flex-direction:column; align-items:center; justify-content:center; }
+    .auth-side--left{ flex:1; }
+    .auth-side--right{ flex:1; }
+    .auth-field{ display:flex; flex-direction:column; }
+    .auth-field input{ padding:10px 12px; border-radius:8px; border:1px solid rgba(0,0,0,0.08); font-size:1rem; }
+    .auth-field label{ font-weight:800; color:#444; font-size:0.92rem; }
+    .auth-btn{ background:var(--brand); color:#fff; padding:10px 14px; border-radius:10px; border:none; font-weight:900; cursor:pointer; }
+    .auth-link{ background:transparent; border:1px solid rgba(255,90,74,0.08); color:var(--brand); padding:8px 10px; border-radius:10px; text-decoration:none; font-weight:800; }
+    .auth-note{ min-height:1.2rem; color:#666; font-weight:700; }
+  </style>
+</head>
+<body>
+  <main class="auth-split">
+    <section class="auth-side auth-side--left" aria-hidden="false">
+      <div style="display:flex;align-items:center;justify-content:center;width:100%;">
+        <svg class="large-bird" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="largeSignupBird" style="width:360px;height:auto;">
+          <title id="largeSignupBird">Chirpley bird</title>
+          <defs>
+            <linearGradient id="lgS" x1="0" x2="1">
+              <stop offset="0%" stop-color="#ff7b6b"/>
+              <stop offset="100%" stop-color="#ff4545"/>
+            </linearGradient>
+            <filter id="shadowS" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="16" stdDeviation="30" flood-color="#ff7b6b" flood-opacity="0.08"/>
+            </filter>
+          </defs>
+          <g filter="url(#shadowS)">
+            <circle class="bird-body" cx="150" cy="140" r="110" fill="url(#lgS)" />
+            <ellipse class="crest" cx="170" cy="45" rx="36" ry="48" transform="rotate(-16 170 45)" fill="url(#lgS)" />
+
+            <g class="eye" id="eye-left" transform="translate(110,130)">
+              <circle r="48" fill="#fff" />
+              <g class="pupil" id="pupil-left" transform="translate(0,0)">
+                <circle r="24" fill="#111" />
+              </g>
+            </g>
+
+            <g class="eye" id="eye-right" transform="translate(190,130)">
+              <circle r="48" fill="#fff" />
+              <g class="pupil" id="pupil-right" transform="translate(0,0)">
+                <circle r="24" fill="#111" />
+              </g>
+            </g>
+
+            <polygon points="150,170 135,150 165,150" fill="#ffb347" />
+            <!-- Removed pale ground ellipse -->
+          </g>
+        </svg>
+      </div>
+      </div>
+      <div class="bird-caption">CHIRPLEY.</div>
+      <script>
+        // Smooth pupil follow using requestAnimationFrame and easing (lerp)
+        (function(){
+          const leftEye = document.getElementById('eye-left');
+          const rightEye = document.getElementById('eye-right');
+          const leftPupil = document.getElementById('pupil-left');
+          const rightPupil = document.getElementById('pupil-right');
+          if (!leftEye || !rightEye || !leftPupil || !rightPupil) return;
+
+          let targetL = {x:0,y:0}, currL = {x:0,y:0};
+          let targetR = {x:0,y:0}, currR = {x:0,y:0};
+          const MAX_DIST = 14;
+
+          function onMove(e){
+            [ [leftEye, targetL], [rightEye, targetR] ].forEach(([eye, target]) => {
+              const rect = eye.getBoundingClientRect();
+              const cx = rect.left + rect.width/2;
+              const cy = rect.top + rect.height/2;
+              const angle = Math.atan2(e.clientY - cy, e.clientX - cx);
+              const raw = Math.hypot(e.clientX - cx, e.clientY - cy) / 18;
+              const dist = Math.min(MAX_DIST, raw);
+              target.x = Math.cos(angle) * dist;
+              target.y = Math.sin(angle) * dist;
+            });
+          }
+
+          function onTouch(e){ if(e.touches && e.touches[0]) onMove(e.touches[0]); }
+
+          document.addEventListener('mousemove', onMove, {passive:true});
+          document.addEventListener('touchmove', onTouch, {passive:true});
+
+          function lerp(a,b,t){ return a + (b - a) * t; }
+
+          function tick(){
+            const ease = 0.16;
+            currL.x = lerp(currL.x, targetL.x, ease);
+            currL.y = lerp(currL.y, targetL.y, ease);
+            currR.x = lerp(currR.x, targetR.x, ease);
+            currR.y = lerp(currR.y, targetR.y, ease);
+
+            leftPupil.setAttribute('transform', `translate(${currL.x},${currL.y})`);
+            rightPupil.setAttribute('transform', `translate(${currR.x},${currR.y})`);
+
+            requestAnimationFrame(tick);
+          }
+
+          requestAnimationFrame(tick);
+        })();
+      </script>
+    </section>
+    <section class="auth-side auth-side--right">
+      <form id="signup-form" class="auth-form-card" autocomplete="on">
+        <h2>Create your account</h2>
+        <p class="auth-desc">Join Chirpley — enter your details to get started.</p>
+        <div class="auth-field">
+          <input id="name" name="name" type="text" required placeholder=" " autocomplete="name" />
+          <label for="name">Display name</label>
+        </div>
+        <div class="auth-field">
+          <input id="email" name="email" type="email" required placeholder=" " autocomplete="username" />
+          <label for="email">Email</label>
+        </div>
+        <div class="auth-field">
+          <input id="password" name="password" type="password" required placeholder=" " autocomplete="new-password" />
+          <label for="password">Password</label>
+          <button type="button" id="pw-toggle-signup" class="pw-toggle" aria-pressed="false" tabindex="-1">Show</button>
+        </div>
+        <div class="auth-field">
+          <input id="password2" name="password2" type="password" required placeholder=" " autocomplete="new-password" />
+          <label for="password2">Confirm password</label>
+        </div>
+        <div class="auth-actions">
+          <button class="auth-btn" type="submit">Create account</button>
+          <a class="auth-link" href="login.html">Have an account?</a>
+        </div>
+        <div class="auth-note" id="signup-note" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    function notify(msg, error){
+      const el = document.getElementById('signup-note');
+      el.textContent = msg || '';
+      el.style.color = error ? '#b00020' : '#666';
+    }
+
+    // floating label live update and password toggle for signup
+    document.addEventListener('DOMContentLoaded', function(){
+      // floating label: update on input and blur so the label moves while typing
+      document.querySelectorAll('.auth-field input').forEach(input => {
+        const update = () => {
+          if (input.value && input.value.trim().length) input.classList.add('has-value');
+          else input.classList.remove('has-value');
+        };
+        input.addEventListener('input', update, {passive:true});
+        input.addEventListener('blur', update);
+        update();
+      });
+
+      // password toggle for signup
+      const pw = document.getElementById('password');
+      const pw2 = document.getElementById('password2');
+      const toggle = document.getElementById('pw-toggle-signup');
+      if (toggle && pw){
+        toggle.addEventListener('click', ()=>{
+          const is = pw.type === 'text';
+          pw.type = is ? 'password' : 'text';
+          pw2.type = is ? 'password' : 'text';
+          toggle.textContent = is ? 'Show' : 'Hide';
+          toggle.setAttribute('aria-pressed', String(!is));
+        });
+      }
+    });
+
+    document.getElementById('signup-form').addEventListener('submit', function(ev){
+      ev.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim().toLowerCase();
+      const password = document.getElementById('password').value;
+      const password2 = document.getElementById('password2').value;
+
+      if (!name || !email || !password) return notify('Please fill all fields.', true);
+      if (password !== password2) return notify('Passwords do not match.', true);
+      if (password.length < 6) return notify('Choose a password with at least 6 characters.', true);
+
+      const raw = localStorage.getItem('chirpley_accounts') || '{}';
+      let accounts = {};
+      try{ accounts = JSON.parse(raw); }catch(e){ accounts = {}; }
+      if (accounts[email]) return notify('An account with that email already exists. Sign in instead.', true);
+
+      accounts[email] = { name: name, password: password };
+      localStorage.setItem('chirpley_accounts', JSON.stringify(accounts));
+
+      // set as current user
+      localStorage.setItem('chirpley_current_user', JSON.stringify({ email: email, name: name }));
+      notify('Account created — redirecting...');
+      setTimeout(()=>{ window.location.href = 'index.html'; }, 700);
+    });
+  </script>
+</body>
+</html>

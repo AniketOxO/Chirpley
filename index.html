@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>CHIRPLEY - Nano & Micro Influencer Marketing</title>
+        <style>
+            /* enable smooth scrolling for in-page anchors */
+            html { scroll-behavior: smooth; }
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: 'Arial Black', 'Arial Bold', sans-serif;
+                background: #FFE8D6;
+                color: #FF4545;
+                overflow-x: hidden;
+            }
+
+            /* Navigation */
+            nav {
+                position: fixed;
+                top: 0;
+                width: 100%;
+                padding: 1.5rem 5%;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                z-index: 1000;
+                background: rgba(255, 232, 214, 0.95);
+                backdrop-filter: blur(10px);
+                transition: all 0.3s ease;
+            }
+
+            nav.scrolled {
+                padding: 1rem 5%;
+                box-shadow: 0 5px 30px rgba(255, 69, 69, 0.1);
+            }
+
+            .logo {
+                font-size: 2.5rem;
+                font-weight: 900;
+                color: #FF4545;
+                letter-spacing: 2px;
+                cursor: pointer;
+                transition: transform 0.3s ease;
+            }
+
+            .logo:hover {
+                transform: scale(1.05);
+            }
+
+            .nav-links {
+                display: flex;
+                gap: 3rem;
+                list-style: none;
+                align-items: center;
+            }
+
+            .nav-links a {
+                color: #FF4545;
+                text-decoration: none;
+                font-weight: 900;
+                font-size: 1rem;
+                letter-spacing: 1px;
+                text-transform: uppercase;
+                transition: all 0.3s ease;
+                position: relative;
+            }
+
+            .nav-links a::after {
+                content: '';
+                position: absolute;
+                bottom: -5px;
+                left: 0;
+                width: 0;
+                height: 3px;
+                background: #FF4545;
+                transition: width 0.3s ease;
+            }
+
+            .nav-links a:hover::after {
+                width: 100%;
+            }
+
+            .nav-right {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+            }
+
+            .launch-btn {
+                padding: 1rem 2rem;
+                background: #FF4545;
+                color: #FFF;
+                border: none;
+                border-radius: 50px;
+                font-weight: 900;
+                font-size: 1rem;
+                text-transform: uppercase;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                letter-spacing: 1px;
+            }
+
+            .launch-btn:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 10px 30px rgba(255, 69, 69, 0.4);
+            }
+
+            /* nav QR replaced by generated .qr-wrap (styles live in styles.css) */
+
+            /* Hero Section with Polaroid Cards */
+            .hero {
+                min-height: 100vh;
+                display: flex;
+                align-items: center;
+                /* reduce top padding so polaroids and headline are closer vertically */
+                padding: 4rem 5% 3.5rem;
+                position: relative;
+                /* allow decorative elements to overflow if needed so portraits aren't clipped */
+                overflow: visible;
+            }
+
+            .hero-left {
+                flex: 1;
+                position: relative;
+                z-index: 2;
+            }
+
+            .polaroid-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 2rem;
+                max-width: 600px;
+                perspective: 1000px;
+                /* use a CSS variable for vertical offset so JS can animate it without clobbering other transforms */
+                --parallax-y: -14%;
+                transform: translateY(var(--parallax-y));
+                z-index: 3;
+            }
+
+            .polaroid {
+                background: white;
+                padding: 1rem;
+                border-radius: 8px;
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+                transform-style: preserve-3d;
+                transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+                cursor: pointer;
+            }
+
+            .polaroid:nth-child(1) {
+                transform: rotate(-5deg) translateY(20px);
+                grid-row: 1 / 3;
+            }
+
+            .polaroid:nth-child(2) {
+                transform: rotate(8deg) translateY(-20px);
+            }
+
+            .polaroid:nth-child(3) {
+                transform: rotate(-3deg) translateY(40px);
+            }
+
+            .polaroid:hover {
+                transform: rotate(0deg) translateY(-20px) scale(1.05) !important;
+                box-shadow: 0 30px 80px rgba(255, 69, 69, 0.3);
+                z-index: 10;
+            }
+
+            .polaroid-img {
+                width: 100%;
+                aspect-ratio: 1;
+                background: linear-gradient(135deg, #FF9B8A 0%, #FF6B58 100%);
+                border-radius: 4px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                overflow: hidden;
+                position: relative;
+            }
+
+            .bird-mini {
+                width: 80%;
+                height: 80%;
+                position: relative;
+                animation: birdFloat 3s ease-in-out infinite;
+            }
+
+            @keyframes birdFloat {
+                0%, 100% { transform: translateY(0) rotate(-3deg); }
+                50% { transform: translateY(-10px) rotate(3deg); }
+            }
+
+            .bird-mini-body {
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(135deg, #FF7B6B 0%, #FF5A4A 100%);
+                border-radius: 50%;
+                position: relative;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            }
+
+            .bird-mini-eye {
+                width: 30px;
+                height: 30px;
+                background: white;
+                border-radius: 50%;
+                position: absolute;
+                top: 30%;
+                box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            }
+
+            .bird-mini-eye.left { left: 20%; }
+            .bird-mini-eye.right { right: 20%; }
+
+            .bird-mini-pupil {
+                width: 15px;
+                height: 15px;
+                background: #2C2C2C;
+                border-radius: 50%;
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+            }
+
+            .bird-mini-beak {
+                width: 20px;
+                height: 15px;
+                background: #FFB347;
+                position: absolute;
+                bottom: 35%;
+                left: 50%;
+                transform: translateX(-50%);
+                clip-path: polygon(0 0, 100% 0, 50% 100%);
+            }
+
+            .bird-mini-crest {
+                width: 25px;
+                height: 35px;
+                background: #FF8B7B;
+                border-radius: 20px 20px 0 0;
+                position: absolute;
+                top: -15px;
+                left: 50%;
+                transform: translateX(-50%) rotate(-5deg);
+            }
+
+            .hero-right {
+                flex: 1;
+                position: relative;
+                z-index: 1;
+            }
+
+            /* responsive sizing using clamp to avoid very large jumps on different viewports */
+            .hero-text {
+                font-size: clamp(3.5rem, 6vw, 8rem);
+                font-weight: 900;
+                color: #FF4545;
+                text-transform: uppercase;
+                letter-spacing: -3px;
+                line-height: 0.95;
+                /* preserve horizontal entrance transform, but allow vertical parallax via CSS var */
+                transform: translateX(100px) translateY(var(--parallax-y, 0px));
+                opacity: 0;
+                animation: slideInRight 1s ease forwards;
+            }
+
+            @keyframes slideInRight {
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+
+            .hero-subtitle {
+                font-size: 1.8rem;
+                font-weight: 900;
+                color: #FF4545;
+                text-transform: uppercase;
+                letter-spacing: 2px;
+                margin-top: 2rem;
+                opacity: 0;
+                animation: fadeIn 1s ease 0.5s forwards;
+            }
+
+            @keyframes fadeIn {
+                to { opacity: 1; }
+            }
+
+            /* Floating hand cursor */
+            .hand-cursor {
+                position: absolute;
+                font-size: 4rem;
+                top: -5%;
+                right: 10%;
+                animation: handPoint 2s ease-in-out infinite;
+                filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.2));
+                z-index: 3;
+                color: #FF4545; /* use site red for the arrow */
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .hand-cursor svg {
+                width: 3.6rem;
+                height: auto;
+                display: block;
+            }
+            .hand-cursor .scroll-label {
+                color: currentColor;
+                font-weight: 900;
+                margin-left: 0.6rem;
+                font-size: clamp(0.95rem, 1.6vw, 1.1rem);
+                letter-spacing: 1.5px;
+                text-transform: uppercase;
+                white-space: nowrap;
+                user-select: none;
+                opacity: 0.98;
+            }
+
+            @keyframes handPoint {
+                0%, 100% { transform: translateY(0) rotate(-10deg); }
+                50% { transform: translateY(-20px) rotate(-5deg); }
+            }
+
+            /* --- Restored front-page (mega text + large bird) styles ---
+               Non-visual: these add the original front hero elements back.
+            */
+            /* background brand headline split around the bird */
+            .hero-bg-text{
+                position: absolute;
+                /* moved slightly lower so the background headline sits a bit below the bird's crest */
+                top: 38%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 100%;
+                max-width: 1800px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between; /* stretch left and right so letters sit outside the bird */
+                padding: 0 -29%; /* push CHI and RLEY further out from center */
+                z-index: 0;
+                pointer-events: none;
+            }
+
+            .hero-bg-text .bg-left,
+            .hero-bg-text .bg-right{
+                font-size: clamp(8rem, 12vw, 22rem);
+                font-weight: 900;
+                color: #FF2E2E; /* stronger coral for better contrast */
+                text-transform: uppercase;
+                letter-spacing: -6px;
+                line-height: 0.92;
+                user-select: none;
+                display: block;
+                flex: 0 0 auto;
+                text-shadow: 0 10px 26px rgba(255,90,74,0.12);
+                opacity: 1;
+            }
+
+            .hero-bg-text .bg-left{ text-align: right; transform: translateX(clamp(40px, 8vw, 180px)); }
+            .hero-bg-text .bg-right{ text-align: left; }
+
+            .bird-container-large {
+                position: relative;
+                width: 520px; /* slightly reduced so the background text is more visible */
+                height: 520px;
+                margin: 0 auto;
+                animation: birdBounce 3s ease-in-out infinite;
+                z-index: 3; /* keep bird above background letters */
+                /* move the bird to the right so it clears the central letters */
+                transform: translateX(clamp(30px, 6vw, 1600px));
+            }
+
+            /* container to center the front hero elements */
+            .front-hero-inner {
+                max-width: 1400px;
+                margin: 0 auto;
+                position: relative;
+                padding: 8rem 5% 4rem;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 2rem;
+                /* ensure there's enough vertical space so mega-text doesn't overlap following content */
+                min-height: 420px;
+            }
+
+            .bird-large {
+                width: 100%;
+                height: 100%;
+                position: relative;
+            }
+
+            .bird-body-large {
+                width: 400px;
+                height: 400px;
+                background: linear-gradient(135deg, #FF7B6B 0%, #FF5A4A 100%);
+                border-radius: 50% 50% 45% 45%;
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                box-shadow: 0 30px 60px rgba(255, 69, 69, 0.3);
+            }
+
+            .bird-crest-large {
+                width: 80px;
+                height: 120px;
+                background: linear-gradient(135deg, #FF8B7B 0%, #FF6A5A 100%);
+                border-radius: 50px 50px 0 0;
+                position: absolute;
+                top: -40px;
+                left: 50%;
+                transform: translateX(-50%) rotate(-10deg);
+            }
+
+            .bird-eye-large {
+                width: 100px;
+                height: 100px;
+                background: white;
+                border-radius: 50%;
+                position: absolute;
+                top: 35%;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+                z-index: 3;
+            }
+
+            .bird-eye-large.left { left: 25%; }
+            .bird-eye-large.right { right: 25%; }
+
+            .bird-pupil {
+                width: 50px;
+                height: 50px;
+                background: #2C2C2C;
+                border-radius: 50%;
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                z-index: 4;
+            }
+
+            .bird-beak-large {
+                width: 60px;
+                height: 40px;
+                background: #FFB347;
+                position: absolute;
+                bottom: 35%;
+                left: 50%;
+                transform: translateX(-50%);
+                clip-path: polygon(0 0, 100% 0, 50% 100%);
+                z-index: 3;
+            }
+
+
+            /* Vision Section */
+            .vision-section {
+                /* original spacing preserved to avoid visual changes */
+                padding: 8rem 5%;
+                background: white;
+                position: relative;
+                /* keep only the non-visual fixes so the section is visible above decorative elements */
+                overflow: visible;
+                z-index: 5;
+                /* ensure anchor links land below the fixed nav */
+                scroll-margin-top: 110px;
+            }
+
+            .vision-container {
+                max-width: 1400px;
+                margin: 0 auto;
+                display: flex;
+                align-items: center;
+                gap: 5rem;
+            }
+
+            .vision-left {
+                flex: 1;
+            }
+
+            .section-tag {
+                display: inline-block;
+                padding: 0.8rem 2rem;
+                background: #FFE8D6;
+                color: #FF4545;
+                font-weight: 900;
+                border-radius: 50px;
+                margin-bottom: 2rem;
+                text-transform: uppercase;
+                letter-spacing: 2px;
+            }
+
+            .vision-title {
+                font-size: 4.5rem;
+                color: #FF4545;
+                margin-bottom: 2rem;
+                line-height: 1.1;
+                text-transform: uppercase;
+            }
+
+            .vision-text {
+                font-size: 1.3rem;
+                color: #666;
+                line-height: 1.8;
+                font-family: Arial, sans-serif;
+                font-weight: normal;
+                margin-bottom: 2rem;
+            }
+
+            .vision-right {
+                flex: 1;
+                position: relative;
+            }
+
+            .stats-circle {
+                width: 500px;
+                height: 500px;
+                border-radius: 50%;
+                background: linear-gradient(135deg, #FFE8D6 0%, #FFDCC4 100%);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                box-shadow: 0 30px 80px rgba(255, 69, 69, 0.2);
+                position: relative;
+                transition: transform 0.5s ease;
+            }
+
+            .stats-circle:hover {
+                transform: scale(1.05) rotate(5deg);
+            }
+
+            .stat-big {
+                font-size: 6rem;
+                font-weight: 900;
+                color: #FF4545;
+                line-height: 1;
+            }
+
+            .stat-label-big {
+                font-size: 1.5rem;
+                color: #FF4545;
+                text-transform: uppercase;
+                font-weight: 900;
+                margin-top: 1rem;
+            }
+
+            .floating-stat {
+                position: absolute;
+                background: white;
+                padding: 1.5rem 2.5rem;
+                border-radius: 20px;
+                box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+                transition: all 0.3s ease;
+            }
+
+            .floating-stat:hover {
+                transform: translateY(-10px);
+                box-shadow: 0 30px 70px rgba(255, 69, 69, 0.3);
+            }
+
+            .floating-stat:nth-child(2) {
+                top: 10%;
+                left: -10%;
+                animation: float1 4s ease-in-out infinite;
+            }
+
+            .floating-stat:nth-child(3) {
+                bottom: 10%;
+                right: -10%;
+                animation: float2 5s ease-in-out infinite;
+            }
+
+            @keyframes float1 {
+                0%, 100% { transform: translateY(0); }
+                50% { transform: translateY(-20px); }
+            }
+
+            @keyframes float2 {
+                0%, 100% { transform: translateY(0); }
+                50% { transform: translateY(20px); }
+            }
+
+            .stat-number {
+                font-size: 3rem;
+                color: #FF4545;
+                font-weight: 900;
+            }
+
+            .stat-text {
+                font-size: 0.9rem;
+                color: #666;
+                text-transform: uppercase;
+                font-weight: 900;
+            }
+
+            /* Platform Section */
+            .platform-section {
+                padding: 8rem 5%;
+                background: #FFE8D6;
+                position: relative;
+            }
+
+            .platform-header {
+                text-align: center;
+                margin-bottom: 5rem;
+            }
+
+            .platform-title {
+                font-size: 5rem;
+                color: #FF4545;
+                text-transform: uppercase;
+                margin-bottom: 1rem;
+            }
+
+            .platform-subtitle {
+                font-size: 1.5rem;
+                color: #FF4545;
+                font-weight: 900;
+                text-transform: uppercase;
+            }
+
+            .features-showcase {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 3rem;
+                max-width: 1400px;
+                margin: 0 auto;
+            }
+
+            .feature-box {
+                background: white;
+                padding: 3rem;
+                border-radius: 30px;
+                text-align: center;
+                transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+                transform-style: preserve-3d;
+                cursor: pointer;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .feature-box::before {
+                content: '';
+                position: absolute;
+                top: -50%;
+                left: -50%;
+                width: 200%;
+                height: 200%;
+                background: linear-gradient(45deg, transparent, rgba(255, 69, 69, 0.1), transparent);
+                transform: rotate(45deg);
+                transition: all 0.5s ease;
+            }
+
+            .feature-box:hover::before {
+                left: 100%;
+            }
+
+            .feature-box:hover {
+                transform: translateY(-20px) rotateX(10deg);
+                box-shadow: 0 40px 80px rgba(255, 69, 69, 0.3);
+            }
+
+            /* Reworked feature card visuals: numbered gradient panels (no icons) */
+            .feature-number {
+                width: 84px;
+                height: 84px;
+                border-radius: 18px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.35rem;
+                font-weight: 900;
+                color: white;
+                margin: 0 auto 1.6rem;
+                background: linear-gradient(135deg, #FF7B6B 0%, #FF5A4A 100%);
+                box-shadow: 0 12px 30px rgba(255, 69, 69, 0.18);
+                transform: translateZ(0);
+            }
+
+            /* Subtle decorative accent at top of each card */
+            .feature-box::before {
+                content: '';
+                position: absolute;
+                left: 0;
+                right: 0;
+                top: 0;
+                height: 8px;
+                border-radius: 30px 30px 0 0;
+                background: linear-gradient(90deg, rgba(255,123,107,0.95), rgba(255,90,74,0.95));
+                transform-origin: center;
+                opacity: 0.95;
+            }
+
+            /* Slight tweak to title spacing now that icons are removed */
+            .feature-title {
+                font-size: 1.95rem;
+                margin-top: 0.6rem;
+            }
+
+            /* Make descriptions a touch larger for readability */
+            .feature-desc {
+                font-size: 1.15rem;
+            }
+
+            .feature-title {
+                font-size: 2rem;
+                color: #FF4545;
+                margin-bottom: 1rem;
+                text-transform: uppercase;
+            }
+
+            .feature-desc {
+                font-size: 1.1rem;
+                color: #666;
+                line-height: 1.6;
+                font-family: Arial, sans-serif;
+                font-weight: normal;
+            }
+
+            /* CTA Section */
+            .cta-section {
+                padding: 8rem 5%;
+                background: #FF4545;
+                text-align: center;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .cta-section::before,
+            .cta-section::after {
+                content: '';
+                position: absolute;
+                width: 600px;
+                height: 600px;
+                background: rgba(255, 255, 255, 0.05);
+                border-radius: 50%;
+                animation: blob 15s ease-in-out infinite;
+            }
+
+            .cta-section::before {
+                top: -300px;
+                left: -300px;
+            }
+
+            .cta-section::after {
+                bottom: -300px;
+                right: -300px;
+                animation-delay: 5s;
+            }
+
+            @keyframes blob {
+                0%, 100% { transform: scale(1) translate(0, 0); }
+                33% { transform: scale(1.1) translate(50px, -50px); }
+                66% { transform: scale(0.9) translate(-50px, 50px); }
+            }
+
+            .cta-content {
+                position: relative;
+                z-index: 1;
+            }
+
+            .cta-title {
+                font-size: 5rem;
+                color: white;
+                margin-bottom: 2rem;
+                text-transform: uppercase;
+                letter-spacing: 2px;
+            }
+
+            .cta-text {
+                font-size: 1.8rem;
+                color: rgba(255, 255, 255, 0.95);
+                margin-bottom: 3rem;
+                font-family: Arial, sans-serif;
+                font-weight: normal;
+            }
+
+            .cta-button {
+                padding: 1.8rem 4.5rem;
+                background: white;
+                color: #FF4545;
+                border: none;
+                border-radius: 50px;
+                font-weight: 900;
+                font-size: 1.5rem;
+                text-transform: uppercase;
+                cursor: pointer;
+                transition: all 0.4s ease;
+                letter-spacing: 2px;
+                box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+            }
+
+            .cta-button:hover {
+                transform: scale(1.1) translateY(-10px);
+                box-shadow: 0 30px 70px rgba(0, 0, 0, 0.3);
+            }
+
+            /* Footer */
+            footer {
+                padding: 4rem 5%;
+                background: rgba(255, 232, 214, 0.5);
+                text-align: center;
+            }
+
+            .footer-links {
+                display: flex;
+                justify-content: center;
+                gap: 3rem;
+                margin-bottom: 2rem;
+                flex-wrap: wrap;
+            }
+
+            .footer-links a {
+                color: #FF4545;
+                text-decoration: none;
+                font-weight: 900;
+                text-transform: uppercase;
+                transition: all 0.3s ease;
+            }
+
+            .footer-links a:hover {
+                transform: translateY(-3px);
+            }
+
+            .footer-bottom {
+                color: #FF4545;
+                font-weight: 900;
+                font-size: 0.9rem;
+            }
+
+            /* Scroll animations */
+            .scroll-reveal {
+                opacity: 0;
+                transform: translateY(50px);
+                transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+
+            .scroll-reveal.active {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            @media (max-width: 968px) {
+                .hero {
+                    flex-direction: column;
+                }
+                /* on smaller screens, reduce the upward nudge so items don't overlap other content */
+                .polaroid-grid { transform: translateY(-7%); }
+                .hero-text {
+                    font-size: 5rem;
+                }
+            
+                .vision-container {
+                    flex-direction: column;
+                }
+            
+                .features-showcase {
+                    grid-template-columns: 1fr;
+                }
+
+                .feature-number {
+                    width: 64px;
+                    height: 64px;
+                    font-size: 1.05rem;
+                    border-radius: 14px;
+                }
+
+                .feature-title { font-size: 1.6rem; }
+                .feature-desc { font-size: 1rem; }
+            
+                .nav-links {
+                    display: none;
+                }
+                /* Make mega-text and large bird responsive on smaller screens */
+                .mega-text {
+                    font-size: 6.5rem;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    top: 35%;
+                    white-space: normal;
+                    text-align: center;
+                    padding: 0 1rem;
+                }
+
+                .bird-container-large {
+                    width: 320px;
+                    height: 320px;
+                }
+
+                /* reset the translate for smaller screens so layout stays centered */
+                .bird-container-large { transform: translateX(0) !important; }
+
+                .bird-body-large {
+                    width: 220px;
+                    height: 220px;
+                }
+
+                .bird-eye-large { width: 50px; height: 50px; }
+                .bird-pupil { width: 20px; height: 20px; }
+            }
+        </style>
+    </head>
+    <body>
+        <!-- external styles for assistant-added blocks -->
+        <link rel="stylesheet" href="styles.css">
+        <nav id="navbar">
+            <div class="logo" aria-label="Chirpley">CHIRPLEY.</div>
+            <ul class="nav-links">
+                <li><a href="#vision">Vision & Mission</a></li>
+                <li><a href="#platform">Our Platform</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-right">
+                <div id="nav-user" class="nav-user" aria-live="polite">
+                    <a href="login.html" id="nav-login" class="nav-link">Login</a>
+                    <a href="signup.html" id="nav-signup" class="nav-link">Sign up</a>
+                </div>
+                <button class="launch-btn">Launch App</button>
+                <!-- QR container: replaced the decorative coral square with a scannable QR that encodes the current page URL -->
+                <div class="qr-wrap" id="qr-wrap" title="Scan to open this page">
+                    <div id="qr" aria-hidden="false"></div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Restored front-page hero (kept separate so existing hero remains) -->
+        <section id="front-hero" class="scroll-reveal" aria-label="Front hero">
+            <div class="front-hero-inner">
+                <!-- background brand text split around the bird: CHI [bird] RLEY -->
+                <div class="hero-bg-text" aria-hidden="true">
+                    <span class="bg-left">CHIR</span>
+                        <span class="bg-right">PLEY</span>
+                </div>
+                <div class="bird-container-large" aria-hidden="false">
+                    <div class="bird-large">
+                        <div class="bird-body-large">
+                            <div class="bird-crest-large"></div>
+                            <div class="bird-eye-large left">
+                                <div class="bird-pupil"></div>
+                            </div>
+                            <div class="bird-eye-large right">
+                                <div class="bird-pupil"></div>
+                            </div>
+                            <div class="bird-beak-large"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="hero">
+            <div class="hand-cursor" aria-hidden="true">
+                <!-- Red pointing arrow (SVG) that replaces the emoji; stroke uses currentColor so it matches theme -->
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" role="img">
+                    <path d="M12 3v12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M19 12l-7 7-7-7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="scroll-label">SCROLL DOWN!!</span>
+            </div>
+        
+            <div class="hero-left">
+                <div class="polaroid-grid">
+                    <div class="polaroid">
+                        <div class="polaroid-img">
+                            <div class="polaroid-bird">
+                                        <div class="polaroid-birds">
+                                            <div class="polaroid-single">
+                                                <div class="bird-large">
+                                                    <div class="bird-body-large">
+                                                        <div class="bird-crest-large"></div>
+                                                        <div class="bird-eye-large left">
+                                                            <div class="bird-pupil"></div>
+                                                        </div>
+                                                        <div class="bird-eye-large right">
+                                                            <div class="bird-pupil"></div>
+                                                        </div>
+                                                        <div class="bird-beak-large"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="polaroid-single">
+                                                <div class="bird-large">
+                                                    <div class="bird-body-large">
+                                                        <div class="bird-crest-large"></div>
+                                                        <div class="bird-eye-large left">
+                                                            <div class="bird-pupil"></div>
+                                                        </div>
+                                                        <div class="bird-eye-large right">
+                                                            <div class="bird-pupil"></div>
+                                                        </div>
+                                                        <div class="bird-beak-large"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                        </div>
+                    </div>
+                
+                    <div class="polaroid">
+                        <div class="polaroid-img">
+                            <div class="polaroid-bird" style="animation-delay: 0.5s;">
+                                <div class="polaroid-birds">
+                                    <div class="polaroid-single">
+                                        <div class="bird-large">
+                                            <div class="bird-body-large">
+                                                <div class="bird-crest-large"></div>
+                                                <div class="bird-eye-large left">
+                                                    <div class="bird-pupil"></div>
+                                                </div>
+                                                <div class="bird-eye-large right">
+                                                    <div class="bird-pupil"></div>
+                                                </div>
+                                                <div class="bird-beak-large"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="polaroid-single">
+                                        <div class="bird-large">
+                                            <div class="bird-body-large">
+                                                <div class="bird-crest-large"></div>
+                                                <div class="bird-eye-large left">
+                                                    <div class="bird-pupil"></div>
+                                                </div>
+                                                <div class="bird-eye-large right">
+                                                    <div class="bird-pupil"></div>
+                                                </div>
+                                                <div class="bird-beak-large"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="polaroid">
+                        <div class="polaroid-img">
+                            <div class="polaroid-bird" style="animation-delay: 1s;">
+                                <div class="polaroid-birds">
+                                    <div class="polaroid-single">
+                                        <div class="bird-large">
+                                            <div class="bird-body-large">
+                                                <div class="bird-crest-large"></div>
+                                                <div class="bird-eye-large left">
+                                                    <div class="bird-pupil"></div>
+                                                </div>
+                                                <div class="bird-eye-large right">
+                                                    <div class="bird-pupil"></div>
+                                                </div>
+                                                <div class="bird-beak-large"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="polaroid-single">
+                                        <div class="bird-large">
+                                            <div class="bird-body-large">
+                                                <div class="bird-crest-large"></div>
+                                                <div class="bird-eye-large left">
+                                                    <div class="bird-pupil"></div>
+                                                </div>
+                                                <div class="bird-eye-large right">
+                                                    <div class="bird-pupil"></div>
+                                                </div>
+                                                <div class="bird-beak-large"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <div class="hero-text">
+                    TARGET A<br>
+                    RELEVANT<br>
+                    AUDIENCE ON<br>
+                    SOCIAL
+                </div>
+                <div class="hero-subtitle">
+                    Get in touch with your audience using micro & nano influencers
+                </div>
+            </div>
+        </section>
+
+        <section class="vision-section scroll-reveal" id="vision">
+            <div class="vision-container">
+                <div class="vision-left">
+                    <div class="section-tag">Vision & Mission</div>
+                    <h2 class="vision-title">Democratizing Influencer Marketing</h2>
+                    <p class="vision-text">
+                        We believe every brand deserves access to authentic influencer partnerships. Our AI-powered platform connects you with thousands of nano and micro influencers who genuinely love what they promote.
+                    </p>
+                    <p class="vision-text">
+                        Through automation and smart matching, we're making influencer marketing accessible, affordable, and incredibly effective for businesses of all sizes.
+                    </p>
+                </div>
+            
+                <div class="vision-right">
+                    <div class="stats-circle">
+                        <div class="stat-big">10X</div>
+                        <div class="stat-label-big">Higher ROI</div>
+                    
+                        <div class="floating-stat">
+                            <div class="stat-number">50K+</div>
+                            <div class="stat-text">Influencers</div>
+                        </div>
+                    
+                        <div class="floating-stat">
+                            <div class="stat-number">95%</div>
+                            <div class="stat-text">Success Rate</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="platform-section scroll-reveal" id="platform">
+            <div class="platform-header">
+                <h2 class="platform-title">Our Platform</h2>
+                <p class="platform-subtitle">Everything you need to succeed</p>
+            </div>
+        
+            <div class="features-showcase">
+                <div class="feature-box" data-index="1">
+                    <div class="feature-number">01</div>
+                    <h3 class="feature-title">Smart Targeting</h3>
+                    <p class="feature-desc">AI-powered matching connects your brand with perfect nano & micro influencers for authentic engagement.</p>
+                </div>
+            
+                <div class="feature-box" data-index="2">
+                    <div class="feature-number">02</div>
+                    <h3 class="feature-title">Instant Launch</h3>
+                    <p class="feature-desc">Launch campaigns in minutes with automated outreach, negotiations, and content management.</p>
+                </div>
+            
+                <div class="feature-box" data-index="3">
+                    <div class="feature-number">03</div>
+                    <h3 class="feature-title">Real Analytics</h3>
+                    <p class="feature-desc">Track every metric in real-time with comprehensive dashboards and actionable insights.</p>
+                </div>
+            
+                <div class="feature-box" data-index="4">
+                    <div class="feature-number">04</div>
+                    <h3 class="feature-title">Cost Effective</h3>
+                    <p class="feature-desc">Get 8x higher engagement rates at a fraction of the cost of traditional influencer marketing.</p>
+                </div>
+            
+                <div class="feature-box" data-index="5">
+                    <div class="feature-number">05</div>
+                    <h3 class="feature-title">Fraud Protection</h3>
+                    <p class="feature-desc">Advanced AI detects fake followers and engagement, ensuring authentic partnerships only.</p>
+                </div>
+            
+                <div class="feature-box" data-index="6">
+                    <div class="feature-number">06</div>
+                    <h3 class="feature-title">Global Reach</h3>
+                    <p class="feature-desc">Access influencers in 150+ countries and run multi-platform campaigns simultaneously.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section (new) -->
+        <section class="pricing-section scroll-reveal" id="pricing">
+            <div class="pricing-header">
+                <h2 class="pricing-title">Pricing</h2>
+                <div class="pricing-sub">Simple, transparent plans for every stage</div>
+            </div>
+
+            <div class="pricing-grid">
+                <div class="price-card" aria-label="Starter plan">
+                    <div class="price-badge">Starter</div>
+                    <div class="price-value">$19<span class="price-period">/mo</span></div>
+                    <ul class="price-features">
+                        <li>Access to nano influencers</li>
+                        <li>Smart basic matching</li>
+                        <li>Campaign dashboard</li>
+                        <li>Email support</li>
+                    </ul>
+                    <a class="price-cta" href="checkout.html?plan=starter">Start Free</a>
+                </div>
+
+                <div class="price-card recommended" aria-label="Growth plan">
+                    <div class="price-badge">Growth</div>
+                    <div class="price-value">$69<span class="price-period">/mo</span></div>
+                    <ul class="price-features">
+                        <li>All Starter features</li>
+                        <li>Advanced influencer matching</li>
+                        <li>Priority support</li>
+                        <li>Detailed analytics & reporting</li>
+                    </ul>
+                    <a class="price-cta" href="checkout.html?plan=growth">Start Trial</a>
+                </div>
+
+                <div class="price-card" aria-label="Enterprise plan">
+                    <div class="price-badge">Enterprise</div>
+                    <div class="price-value">Custom<span class="price-period">/mo</span></div>
+                    <ul class="price-features">
+                        <li>All Growth features</li>
+                        <li>Dedicated account manager</li>
+                        <li>Custom integrations & SLAs</li>
+                        <li>Onboarding & training</li>
+                    </ul>
+                    <a class="price-cta" href="contact-sales.html?plan=enterprise">Contact Sales</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Begin: Join Chirpley block (inserted by assistant) -->
+        <section class="join-container">
+            <div class="join-speech">
+                <h1>JOIN CHIRPLEY NOW. SUBSCRIBE<br>AND START EARNING TODAY.</h1>
+                <button class="join-launch">LAUNCH APP</button>
+            </div>
+
+            <!-- small white circular decorative element now contains a small bird (reused from front hero) -->
+            <div class="join-decor-wrap" aria-hidden="true">
+                <div class="join-decor-circle">
+                    <div class="join-decor-bird">
+                        <div class="bird-large">
+                            <div class="bird-body-large">
+                                <div class="bird-crest-large"></div>
+                                <div class="bird-eye-large left">
+                                    <div class="bird-pupil"></div>
+                                </div>
+                                <div class="bird-eye-large right">
+                                    <div class="bird-pupil"></div>
+                                </div>
+                                <div class="bird-beak-large"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- End: Join Chirpley block -->
+
+        <footer>
+            <div class="footer-links">
+                <a href="#">About</a>
+                <a href="#">Platform</a>
+                <a href="#">Pricing</a>
+                <a href="#">Blog</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="footer-bottom">
+                © 2025 CHIRPLEY. ALL RIGHTS RESERVED.
+            </div>
+        </footer>
+
+        <!-- Profile edit modal (handles changing name, email, phone) -->
+        <div id="profile-modal" class="profile-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Edit profile">
+            <div class="profile-backdrop" data-action="close"></div>
+            <div class="profile-panel" role="document">
+                <button class="profile-close" aria-label="Close profile">✕</button>
+                <h3>Edit profile</h3>
+                <p class="profile-help">Update your display name, email, or phone number. Email must be unique.</p>
+                <form id="profile-form" class="profile-form" novalidate>
+                    <label for="profile-name">Name</label>
+                    <input id="profile-name" name="name" type="text" required />
+
+                    <label for="profile-email">Email</label>
+                    <input id="profile-email" name="email" type="email" required />
+
+                    <label for="profile-phone">Phone</label>
+                    <input id="profile-phone" name="phone" type="tel" placeholder="Optional" />
+
+                    <div class="profile-actions">
+                        <button type="submit" class="auth-btn">Save</button>
+                        <button type="button" class="auth-secondary" data-action="cancel">Cancel</button>
+                    </div>
+                    <div id="profile-note" class="auth-note" aria-live="polite"></div>
+                </form>
+            </div>
+        </div>
+
+    <!-- QR library (client-side QR generation). Integrity attribute removed to avoid blocking if hash mismatches. Fallback to Google Chart API is provided below. -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <script>
+            // Navbar scroll effect
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                navbar.classList.toggle('scrolled', window.scrollY > 50);
+            });
+
+            // Initialize QR code (generates a scannable QR that encodes the current page URL)
+            // Uses the qrcodejs library loaded above. If the library isn't available (offline),
+            // the fallback will show a plain coral square.
+            (function initQR(){
+                // Don't render the full QR in the small nav button.
+                // Instead show a decorative small white-grid icon inside the coral rounded block.
+                // The real (scannable) QR is generated only when the user clicks the button (modal).
+                const qrContainer = document.getElementById('qr');
+                const wrap = document.getElementById('qr-wrap');
+                if (!qrContainer || !wrap) return;
+
+                // small decorative label 'QR' - visible always, not scannable; click opens modal with scannable QR
+                qrContainer.innerHTML = `<span class="qr-label" aria-hidden="false">QR</span>`;
+                // mark as label-mode so CSS hides the inner white square
+                wrap.classList.add('label-mode');
+            })();
+
+            // Scroll reveal animations (renamed observer to avoid redeclaration)
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -100px 0px'
+            };
+
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.scroll-reveal').forEach(el => {
+                revealObserver.observe(el);
+            });
+
+            // Parallax effect on scroll - update CSS variables so we don't overwrite other transforms
+            (function() {
+                const heroTexts = document.querySelectorAll('.hero-text');
+                const polaroidGrids = document.querySelectorAll('.polaroid-grid');
+
+                // compute and store baseY for each polaroid-grid (in px). If a CSS transform exists it will be reflected
+                polaroidGrids.forEach(grid => {
+                    const cs = getComputedStyle(grid);
+                    const transform = cs.transform;
+                    let baseY = 0;
+                    if (transform && transform !== 'none') {
+                        const m = transform.match(/matrix\(([^)]+)\)/);
+                        if (m) {
+                            const vals = m[1].split(',').map(Number);
+                            baseY = vals[5] || 0; // ty value in matrix
+                        }
+                    }
+                    // fallback: use the CSS variable if it's a percent, convert to px using element height
+                    if (!baseY) {
+                        const defaultPct = window.innerWidth <= 968 ? -0.07 : -0.14;
+                        baseY = grid.offsetHeight * defaultPct;
+                    }
+                    grid.dataset.baseY = baseY;
+                    // provide a default speed if not set
+                    if (!grid.dataset.speed) grid.dataset.speed = 0.12;
+                });
+
+                // set defaults for hero-text parallax speed
+                heroTexts.forEach(el => { if (!el.dataset.speed) el.dataset.speed = 0.06; });
+
+                function onScroll() {
+                    const scrolled = window.pageYOffset;
+
+                    heroTexts.forEach(el => {
+                        const speed = parseFloat(el.dataset.speed) || 0.06;
+                        const y = scrolled * speed;
+                        el.style.setProperty('--parallax-y', `${y}px`);
+                    });
+
+                    polaroidGrids.forEach(grid => {
+                        const speed = parseFloat(grid.dataset.speed) || 0.12;
+                        const baseY = parseFloat(grid.dataset.baseY) || 0;
+                        const y = baseY + scrolled * speed;
+                        grid.style.setProperty('--parallax-y', `${y}px`);
+                    });
+                }
+
+                // run once to initialize
+                onScroll();
+                window.addEventListener('scroll', onScroll, { passive: true });
+                window.addEventListener('resize', () => {
+                    // recompute baseY on resize because grid height may change
+                    polaroidGrids.forEach(grid => {
+                        const defaultPct = window.innerWidth <= 968 ? -0.07 : -0.14;
+                        grid.dataset.baseY = grid.offsetHeight * defaultPct;
+                    });
+                    onScroll();
+                });
+            })();
+
+            // 3D tilt effect on polaroids
+            document.querySelectorAll('.polaroid').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                
+                    const rotateX = (y - centerY) / 10;
+                    const rotateY = (centerX - x) / 10;
+                
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
+                });
+            
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = '';
+                });
+            });
+
+            // --- Join block subtle 3D tilt (mouse-driven) ---
+            (function(){
+                const container = document.querySelector('.join-container');
+                const speech = container && container.querySelector('.join-speech');
+                const decor = container && container.querySelector('.join-decor-circle');
+                if (!container || !speech) return;
+
+                let raf = null;
+                let lastX = 0, lastY = 0;
+
+                function onMove(e){
+                    const rect = container.getBoundingClientRect();
+                    const cx = rect.left + rect.width/2;
+                    const cy = rect.top + rect.height/2;
+                    const clientX = e.clientX !== undefined ? e.clientX : (e.touches && e.touches[0] && e.touches[0].clientX) || cx;
+                    const clientY = e.clientY !== undefined ? e.clientY : (e.touches && e.touches[0] && e.touches[0].clientY) || cy;
+
+                    // normalized -1 .. 1 (x to the right, y down)
+                    const nx = (clientX - cx) / (rect.width/2);
+                    const ny = (clientY - cy) / (rect.height/2);
+
+                    // clamp
+                    const cxn = Math.max(-1, Math.min(1, nx));
+                    const cyn = Math.max(-1, Math.min(1, ny));
+
+                    lastX = cxn; lastY = cyn;
+                    if (raf) cancelAnimationFrame(raf);
+                    raf = requestAnimationFrame(update);
+                }
+
+                function update(){
+                    // rotation strengths
+                    const ry = lastX * 10; // left/right
+                    const rx = -lastY * 8; // up/down
+
+                    // apply transforms
+                    speech.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg) translateZ(36px)`;
+                    speech.style.boxShadow = `0 ${Math.abs(rx)+36}px ${36 + Math.abs(ry)}px rgba(0,0,0,0.16)`;
+                    if (decor){
+                        // decor moves less, feels layered
+                        decor.style.transform = `translateZ(12px) rotateX(${rx*0.2}deg) rotateY(${ry*0.2}deg)`;
+                    }
+                }
+
+                function onLeave(){
+                    if (raf) cancelAnimationFrame(raf);
+                    // smooth reset
+                    speech.style.transition = 'transform 500ms cubic-bezier(.2,.8,.2,1), box-shadow 400ms ease';
+                    speech.style.transform = '';
+                    speech.style.boxShadow = '';
+                    if (decor){
+                        decor.style.transition = 'transform 500ms cubic-bezier(.2,.8,.2,1), box-shadow 400ms ease';
+                        decor.style.transform = '';
+                    }
+                    setTimeout(()=>{
+                        speech.style.transition = '';
+                        if (decor) decor.style.transition = '';
+                    },520);
+                }
+
+                container.addEventListener('mousemove', onMove, {passive:true});
+                container.addEventListener('touchmove', onMove, {passive:true});
+                container.addEventListener('mouseleave', onLeave);
+                container.addEventListener('touchend', onLeave);
+                container.addEventListener('touchcancel', onLeave);
+            })();
+
+            // Interactive bird eyes follow cursor (handle both mini and large birds)
+            // Decorative join-plate bird is intentionally given a reduced pupil travel distance
+            document.addEventListener('mousemove', (e) => {
+                const pupils = document.querySelectorAll('.bird-mini-pupil, .bird-pupil');
+                pupils.forEach(pupil => {
+                    const eye = pupil.parentElement;
+                    const eyeRect = eye.getBoundingClientRect();
+                    const eyeCenterX = eyeRect.left + eyeRect.width / 2;
+                    const eyeCenterY = eyeRect.top + eyeRect.height / 2;
+
+                    const angle = Math.atan2(e.clientY - eyeCenterY, e.clientX - eyeCenterX);
+                    // Default travel: slightly different for large vs mini pupils
+                    let maxDist = pupil.classList.contains('bird-pupil') ? 20 : 12;
+                    let divisor = pupil.classList.contains('bird-pupil') ? 16 : 18;
+
+                    // If this pupil is inside the join decorative circle, reduce movement so eyes don't "pop out"
+                    if (pupil.closest && pupil.closest('.join-decor-circle')){
+                        maxDist = pupil.classList.contains('bird-pupil') ? 8 : 6;
+                        divisor = pupil.classList.contains('bird-pupil') ? 30 : 28;
+                    }
+
+                    const rawDist = Math.hypot(e.clientX - eyeCenterX, e.clientY - eyeCenterY) / divisor;
+                    const distance = Math.min(maxDist, rawDist);
+
+                    const x = Math.cos(angle) * distance;
+                    const y = Math.sin(angle) * distance;
+
+                    pupil.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`;
+                });
+            });
+
+            // QR modal: open a larger QR when user clicks the small nav QR
+            (function(){
+                const wrap = document.getElementById('qr-wrap');
+                if (!wrap) return;
+
+                // create modal markup and append to body
+                const modal = document.createElement('div');
+                modal.id = 'qr-modal';
+                modal.className = 'qr-modal';
+                modal.innerHTML = `
+                    <div class="qr-modal-backdrop" tabindex="-1"></div>
+                    <div class="qr-modal-panel" role="dialog" aria-modal="true" aria-label="QR code">
+                        <button class="qr-modal-close" aria-label="Close QR">✕</button>
+                        <div id="qr-large" class="qr-large" aria-hidden="false"></div>
+                        <div class="qr-modal-caption">Scan to open this page</div>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+
+                const backdrop = modal.querySelector('.qr-modal-backdrop');
+                const panel = modal.querySelector('.qr-modal-panel');
+                const closeBtn = modal.querySelector('.qr-modal-close');
+                const qrLargeContainer = modal.querySelector('#qr-large');
+
+                function openModal(){
+                    modal.classList.add('open');
+                    // generate a larger QR (200x200) for scanning
+                    qrLargeContainer.innerHTML = '';
+                    const url = window.location.href || './index.html';
+                    // prefer QR library if present
+                    if (typeof QRCode !== 'undefined'){
+                        try{
+                            new QRCode(qrLargeContainer, {
+                                text: url,
+                                width: 200,
+                                height: 200,
+                                colorDark: '#111111',
+                                colorLight: '#ffffff',
+                                correctLevel: QRCode.CorrectLevel.H
+                            });
+                            return;
+                        }catch(err){
+                            console.warn('qrcodejs failed for large QR, falling back to image', err);
+                        }
+                    }
+                    // fallback to Google Chart API image
+                    const imgSrc = 'https://chart.googleapis.com/chart?cht=qr&chs=200x200&chl=' + encodeURIComponent(url) + '&chld=H|0';
+                    qrLargeContainer.innerHTML = '<img src="'+imgSrc+'" alt="QR code"/>';
+                    // focus the close button for accessibility
+                    closeBtn.focus();
+                }
+
+                function closeModal(){
+                    modal.classList.remove('open');
+                    // clear QR to free memory
+                    qrLargeContainer.innerHTML = '';
+                }
+
+                wrap.addEventListener('click', (ev) => { ev.preventDefault(); openModal(); });
+                closeBtn.addEventListener('click', closeModal);
+                backdrop.addEventListener('click', closeModal);
+                document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') closeModal(); });
+            })();
+                    // --- Simple client-side auth (signup/login) --------------------------------
+                    // Stores accounts in localStorage under 'chirpley_accounts' and the current
+                    // logged-in user under 'chirpley_current_user'. This is intentionally
+                    // lightweight demo logic — no server, no real security; for demo only.
+                    function escapeHtml(s){ return String(s).replace(/[&<>'"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]); }
+
+                    function renderNavUser(){
+                        const navUser = document.getElementById('nav-user');
+                        if (!navUser) return;
+                        const current = JSON.parse(localStorage.getItem('chirpley_current_user') || 'null');
+                        if (current && current.name){
+                                navUser.innerHTML = `
+                                    <button id="nav-profile" class="profile-pill" title="${escapeHtml(current.email)}" aria-haspopup="dialog">Hi, ${escapeHtml(current.name)}</button>
+                                    <button id="nav-logout" class="nav-logout" aria-label="Logout">Logout</button>
+                                `;
+                                const prof = document.getElementById('nav-profile');
+                                prof && prof.addEventListener('click', (e)=>{ e.preventDefault(); openProfileModal(); });
+                                const out = document.getElementById('nav-logout');
+                                out && out.addEventListener('click', ()=>{
+                                    localStorage.removeItem('chirpley_current_user');
+                                    renderNavUser();
+                                });
+                        } else {
+                            navUser.innerHTML = `
+                                <a href="login.html" id="nav-login" class="nav-link">Login</a>
+                                <a href="signup.html" id="nav-signup" class="nav-link">Sign up</a>
+                            `;
+                        }
+                    }
+
+                        // Profile modal wiring and handlers
+                        function openProfileModal(){
+                            const modal = document.getElementById('profile-modal');
+                            if (!modal) return;
+                            const current = JSON.parse(localStorage.getItem('chirpley_current_user') || 'null');
+                            if (!current) { alert('No user signed in.'); return; }
+                            document.getElementById('profile-name').value = current.name || '';
+                            document.getElementById('profile-email').value = current.email || '';
+                            document.getElementById('profile-phone').value = current.phone || '';
+                            document.getElementById('profile-note').textContent = '';
+                            modal.setAttribute('aria-hidden','false');
+                            modal.classList.add('open');
+                            // prevent background scroll
+                            document.body.style.overflow = 'hidden';
+                            // focus first field
+                            setTimeout(()=>{ document.getElementById('profile-name').focus(); }, 60);
+                        }
+
+                        function closeProfileModal(){
+                            const modal = document.getElementById('profile-modal');
+                            if (!modal) return;
+                            modal.setAttribute('aria-hidden','true');
+                            modal.classList.remove('open');
+                            document.body.style.overflow = '';
+                        }
+
+                        function initProfileModal(){
+                            const modal = document.getElementById('profile-modal');
+                            if (!modal) return;
+                            // backdrop / close buttons: attach direct listeners for reliability
+                            const backdropEl = modal.querySelector('.profile-backdrop');
+                            const closeBtnEl = modal.querySelector('.profile-close');
+                            if (backdropEl) backdropEl.addEventListener('click', (ev)=>{ ev.preventDefault(); closeProfileModal(); });
+                            if (closeBtnEl) closeBtnEl.addEventListener('click', (ev)=>{ ev.preventDefault(); closeProfileModal(); });
+                            // prevent clicks inside the panel from bubbling to modal/backdrop
+                            const panelEl = modal.querySelector('.profile-panel');
+                            if (panelEl) panelEl.addEventListener('click', (ev)=>{ ev.stopPropagation(); });
+                            // cancel button
+                            const cancelBtn = modal.querySelector('[data-action="cancel"]');
+                            cancelBtn && cancelBtn.addEventListener('click', closeProfileModal);
+
+                            const form = document.getElementById('profile-form');
+                            const note = document.getElementById('profile-note');
+                            form && form.addEventListener('submit', function(e){
+                                e.preventDefault();
+                                const name = document.getElementById('profile-name').value.trim();
+                                const email = (document.getElementById('profile-email').value || '').trim().toLowerCase();
+                                const phone = document.getElementById('profile-phone').value.trim();
+                                console.debug('Profile save submit', { name, email, phone });
+                                if (!name || !email){ note.className = 'auth-note error'; note.textContent = 'Name and email are required.'; return; }
+                                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                                if (!re.test(email)){ note.className = 'auth-note error'; note.textContent = 'Enter a valid email address.'; return; }
+
+                                const current = JSON.parse(localStorage.getItem('chirpley_current_user') || 'null');
+                                if (!current){ note.className = 'auth-note error'; note.textContent = 'No signed-in user.'; return; }
+                                const oldEmail = current.email;
+                                const accounts = JSON.parse(localStorage.getItem('chirpley_accounts') || '{}');
+                                // if new email exists and is not the current user's, block
+                                if (email !== oldEmail && accounts[email]){ note.className = 'auth-note error'; note.textContent = 'Email already in use.'; return; }
+
+                                // update or move account object
+                                const acct = accounts[oldEmail] || {};
+                                acct.name = name;
+                                if (phone) acct.phone = phone; else if (!acct.phone) acct.phone = '';
+
+                                if (email !== oldEmail){
+                                    accounts[email] = acct;
+                                    if (accounts[oldEmail]) delete accounts[oldEmail];
+                                } else {
+                                    accounts[oldEmail] = acct;
+                                }
+
+                                localStorage.setItem('chirpley_accounts', JSON.stringify(accounts));
+                                const newCurrent = { email: email, name: name, phone: phone || '' };
+                                localStorage.setItem('chirpley_current_user', JSON.stringify(newCurrent));
+                                console.debug('Saved profile', { accounts, newCurrent });
+                                note.className = 'auth-note ok';
+                                note.textContent = 'Saved.';
+                                // update nav and close after a short delay to show saved state
+                                try{ renderNavUser(); }catch(e){}
+                                setTimeout(()=>{ closeProfileModal(); }, 550);
+                            });
+                            // keyboard: close on Escape
+                            document.addEventListener('keydown', (ev)=>{ if (ev.key === 'Escape') closeProfileModal(); });
+                        }
+
+                        document.addEventListener('DOMContentLoaded', () => {
+                            try{ renderNavUser(); }catch(e){ console.warn('auth render failed', e); }
+                            try{ initProfileModal(); }catch(e){ /* ignore if modal not present */ }
+                        });
+        </script>
+    </body>
+    </html>

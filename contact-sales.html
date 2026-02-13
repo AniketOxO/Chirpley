@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Contact Sales — CHIRPLEY</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body{font-family: Arial, sans-serif;background: linear-gradient(180deg,#fff6f4,#ffe8d6);color:#333}
+    .wrap{max-width:960px;margin:3.5rem auto;padding:2.4rem;background:#fff;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,0.06)}
+    h1{color:#FF4545;margin-bottom:6px}
+    .muted{color:#666}
+    form label{display:block;font-weight:800;margin-top:12px;color:#444}
+    input[type=text], input[type=email], textarea, input[type=tel]{width:100%;padding:12px 14px;border-radius:10px;border:1px solid #eee;margin-top:8px;font-size:1rem}
+    textarea{min-height:140px}
+    .row{display:flex;gap:16px}
+    .col{flex:1}
+    .submit-btn{margin-top:18px;padding:12px 22px;background:#FF4545;color:#fff;border-radius:40px;border:none;font-weight:900;cursor:pointer}
+    .success{padding:18px;background:#fffbf9;border-radius:10px;border:1px solid rgba(255,90,74,0.04)}
+    @media (max-width:900px){.row{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <h1>Contact Sales</h1>
+        <div class="muted">Tell us about your company and what you'd like to achieve — we'll get back within one business day.</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-weight:900;color:#FF4545" id="plan-pill">Enterprise</div>
+        <div class="muted">Custom plans & integrations</div>
+      </div>
+    </div>
+
+    <form id="contactForm" novalidate>
+      <label for="company">Company name</label>
+      <input id="company" name="company" type="text" placeholder="Acme Inc." required>
+
+      <div class="row">
+        <div class="col">
+          <label for="name">Contact name</label>
+          <input id="name" name="name" type="text" placeholder="Jane Doe" required>
+        </div>
+        <div class="col">
+          <label for="email">Contact email</label>
+          <input id="email" name="email" type="email" placeholder="sales@acme.com" required>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <label for="phone">Phone (optional)</label>
+          <input id="phone" name="phone" type="tel" placeholder="+1 555 555 5555">
+        </div>
+        <div class="col">
+          <label for="website">Website (optional)</label>
+          <input id="website" name="website" type="text" placeholder="https://yourcompany.com">
+        </div>
+      </div>
+
+      <label for="what">What you do / Project brief</label>
+      <textarea id="what" name="what" placeholder="Describe your company, goals, integrations needed, timeline, and an estimated budget if available..." required></textarea>
+
+      <label for="best">Best time / method to contact</label>
+      <input id="best" name="best" type="text" placeholder="Email / Phone / Preferred hours">
+
+      <div style="margin-top:10px;color:#666;font-size:0.95rem">By submitting, you agree we'll contact you about CHIRPLEY services. This is a demo contact flow — no data is sent off this page.</div>
+
+      <button class="submit-btn" type="submit">Send request</button>
+    </form>
+
+    <div id="result" style="margin-top:18px;display:none"></div>
+  </div>
+
+  <script>
+    // Read plan from querystring if present
+    const params = new URLSearchParams(window.location.search);
+    const plan = params.get('plan') || 'Enterprise';
+    document.getElementById('plan-pill').textContent = plan.charAt(0).toUpperCase() + plan.slice(1);
+
+    const form = document.getElementById('contactForm');
+    const result = document.getElementById('result');
+
+    function simpleEmail(v){ return /\S+@\S+\.\S+/.test(v); }
+
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const data = {
+        company: form.company.value.trim(),
+        name: form.name.value.trim(),
+        email: form.email.value.trim(),
+        phone: form.phone.value.trim(),
+        website: form.website.value.trim(),
+        what: form.what.value.trim(),
+        best: form.best.value.trim(),
+        plan
+      };
+
+      if (!data.company || !data.name || !data.email || !data.what){
+        alert('Please fill company, contact name, email and project brief.');
+        return;
+      }
+      if (!simpleEmail(data.email)){
+        alert('Please enter a valid email.');
+        return;
+      }
+
+      // Simulate send: show result panel and then redirect to a friendly success page
+      result.style.display = '';
+      result.innerHTML = '<div class="success">Sending request…</div>';
+
+      setTimeout(()=>{
+        // simulate an id and redirect to a thank-you page with small receipt-like summary
+        const id = 'REQ' + Math.random().toString(36).slice(2,9).toUpperCase();
+        const qs = new URLSearchParams({id, company: data.company, email: data.email, plan: data.plan});
+        window.location.href = 'contact-sales-success.html?' + qs.toString();
+      }, 1000);
+    });
+  </script>
+</body>
+</html>

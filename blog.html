@@ -1,0 +1,243 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CHIRPLEY — Blog</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Righteous&family=Gravitas+One&family=Sora:wght@600&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <style>
+    /* Minimal blog-specific styles to sit on top of existing site stylesheet */
+    .blog-hero{ padding:6rem 5% 3rem; text-align:center; }
+    .blog-hero h1{ font-size:3.2rem; color:#FF4545; letter-spacing:1px; margin-bottom:0.6rem; }
+    .blog-hero p{ color:#666; font-weight:700; }
+
+    .blog-list{ max-width:1100px; margin:2.4rem auto; padding:0 5%; display:grid; gap:1.6rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .post-card{ background: #fff; border-radius:12px; padding:22px; box-shadow: 0 18px 50px rgba(255,69,69,0.06); border:1px solid rgba(255,90,74,0.03); display:flex; flex-direction:column; gap:12px; }
+    .post-meta{ color:#FF6A5A; font-weight:900; font-size:0.85rem; letter-spacing:1px; }
+    .post-title{ font-size:1.35rem; color:#FF4545; font-weight:900; margin-top:6px; }
+    .post-excerpt{ color:#666; line-height:1.6; margin-top:6px; flex:1; }
+    .post-cta{ margin-top:12px; align-self:flex-start; background:#FF4545; color:#fff; padding:10px 16px; border-radius:12px; text-decoration:none; font-weight:900; }
+    .post-date{ color:#999; font-weight:700; font-size:0.9rem; }
+  </style>
+  <style>
+    /* Scoped landing hero styles (prefixed with .blog-landing) provided by user */
+  /* Force a clean, pure white landing background (remove decorative gradients) */
+  .blog-landing { font-family: 'Unbounded', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; position: relative; background:#ffffff; }
+    .blog-landing::before{ content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: none; pointer-events: none; }
+    .blog-landing header{ padding: 2.5rem 5rem; display:flex; justify-content:space-between; align-items:center; position:relative; z-index:10; }
+    .blog-landing .logo{ font-size: 1.8rem; font-weight: bold; color: #ff4444; letter-spacing: 2px; font-family: 'Anton', sans-serif; text-decoration:none; }
+    .blog-landing nav{ display:flex; gap:3rem; }
+    .blog-landing nav a{ color: #ff4444; text-decoration:none; font-size:1rem; font-weight:bold; letter-spacing:1.5px; text-transform:uppercase; transition: all .3s ease; position:relative; }
+    .blog-landing nav a::after{ content: ''; position:absolute; bottom:-5px; left:0; width:0; height:3px; background:#ff4444; transition: width .3s ease; }
+    .blog-landing nav a:hover::after{ width:100%; }
+  .blog-landing main{ display:flex; flex-direction:column; align-items:center; justify-content:center; padding:2rem; text-align:center; position:relative; z-index:1; }
+  /* also support a non-main landing wrapper to avoid duplicate main element on the page */
+  .blog-landing .landing-main{ display:flex; flex-direction:column; align-items:center; justify-content:center; padding:2rem; text-align:center; position:relative; z-index:1; }
+    .blog-landing .illustration{ position:relative; margin-bottom:4rem; animation: float 4s ease-in-out infinite; filter: drop-shadow(0 25px 50px rgba(0,0,0,0.15)); }
+    @keyframes float { 0%,100%{ transform: translateY(0px) rotate(0deg);} 25%{ transform: translateY(-15px) rotate(1deg);} 50%{ transform: translateY(-25px) rotate(0deg);} 75%{ transform: translateY(-15px) rotate(-1deg);} }
+    .blog-landing .egg-bomb{ width:240px; height:280px; background: linear-gradient(145deg,#ffffff 0%, #f5f5f5 100%); border-radius:50% 50% 50% 50% / 60% 60% 40% 40%; position:relative; box-shadow: inset -10px -10px 30px rgba(0,0,0,0.1), inset 10px 10px 30px rgba(255,255,255,0.8), 0 30px 80px rgba(0,0,0,0.2); }
+    .blog-landing .fuse{ width:12px; height:60px; background: linear-gradient(to top,#2a2a2a,#1a1a1a); position:absolute; top:-50px; left:50%; transform: translateX(-50%) rotate(-8deg); border-radius:6px; box-shadow:2px 2px 8px rgba(0,0,0,0.3); }
+    .blog-landing .spark-glow{ position:absolute; top:-75px; left:50%; transform:translateX(-50%); width:40px; height:40px; background: radial-gradient(circle, rgba(255,100,0,0.8), transparent); border-radius:50%; animation: glow .5s ease-in-out infinite alternate; }
+    @keyframes glow{ 0%{ transform: translateX(-50%) scale(0.8); opacity:0.6 } 100%{ transform: translateX(-50%) scale(1.2); opacity:1 } }
+    .blog-landing .smoke-container{ position:absolute; top:-80px; left:50%; transform: translateX(-50%); width:100px; height:100px; }
+    .blog-landing .smoke span{ position:absolute; bottom:0; left:50%; width:30px; height:30px; background: radial-gradient(circle, rgba(255,107,53,0.8), rgba(255,140,0,0.4)); border-radius:50%; animation: rise 2s ease-out infinite; }
+    @keyframes rise{ 0%{ bottom:0; opacity:1; transform:translateX(-50%) scale(0.5);} 50%{ opacity:0.8; transform:translateX(-50%) scale(1);} 100%{ bottom:100px; opacity:0; transform:translateX(-50%) scale(1.5);} }
+    .blog-landing .headline h1{
+      font-size: clamp(1.8rem, 4.2vw, 3.6rem);
+      color:#ff3333;
+      line-height:1.12;
+      text-transform:uppercase;
+      letter-spacing:1px;
+      font-weight:800;
+      font-family: 'Unbounded', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      text-shadow:1px 1px 0 rgba(0,0,0,0.06);
+      animation: fadeInUp 1s ease-out;
+      margin-bottom:0.5rem;
+    }
+    /* Size presets (toolbar removed) */
+    .blog-landing.fp-size-small .headline h1{ font-size: clamp(1.4rem, 3.2vw, 2.2rem); }
+    .blog-landing.fp-size-medium .headline h1{ font-size: clamp(1.6rem, 3.8vw, 2.8rem); }
+    .blog-landing.fp-size-large .headline h1{ font-size: clamp(1.9rem, 4.8vw, 4.2rem); }
+    @keyframes fadeInUp{ from{ opacity:0; transform: translateY(40px);} to{ opacity:1; transform: translateY(0);} }
+    .blog-landing .cta-button{ margin-top:3.5rem; padding:1.5rem 4rem; background: linear-gradient(135deg,#ff4444 0%, #ff3333 100%); color:white; border:none; border-radius:60px; font-size:1.3rem; font-weight:bold; text-transform:uppercase; cursor:pointer; transition: all .4s cubic-bezier(.175,.885,.32,1.275); box-shadow: 0 15px 40px rgba(255,51,51,0.4); letter-spacing:2px; font-family: 'Bebas Neue', sans-serif; position:relative; overflow:hidden; }
+    .blog-landing .cta-button::before{ content: ''; position:absolute; top:0; left:-100%; width:100%; height:100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent); transition: left .5s; }
+    .blog-landing .cta-button:hover::before{ left:100%; }
+    .blog-landing .cta-button:hover{ transform: translateY(-5px) scale(1.05); box-shadow: 0 20px 50px rgba(255,51,51,0.5); }
+  @media (max-width:980px){ .blog-landing header{ padding:1.5rem 2rem; flex-direction:column; gap:1.5rem; } .blog-landing .egg-bomb{ width:180px; height:220px; } .blog-landing .headline h1{ font-size:1.6rem; letter-spacing:0.2px; } .blog-landing .cta-button{ padding:1.2rem 3rem; font-size:1.1rem; } }
+  </style>
+</head>
+<body>
+  <div class="blog-landing fp-size-medium">
+    <header>
+      <div class="logo">
+        <a href="index.html" class="logo" aria-label="Chirpley — Home">
+          <!-- Homepage-style compact wordmark: circular bird badge + CHIRPLEY text -->
+          <svg width="180" height="30" viewBox="0 0 220 30" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="false">
+            <defs>
+              <linearGradient id="logoGrad2" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="#FF6A5A" />
+                <stop offset="1" stop-color="#FF3333" />
+              </linearGradient>
+            </defs>
+            <g fill="none" fill-rule="evenodd">
+              <!-- badge -->
+              <circle cx="16" cy="15" r="12" fill="url(#logoGrad2)" />
+              <!-- simple bird silhouette inside badge -->
+              <path d="M10.5 18.6c2.2-2.9 5-4.4 7.9-4.4 1 .0 2 .15 2.8.7 0 0-2.7 4.5-8.1 5.4-3.2.6-4-.9-2.6-1.7z" fill="#fff" opacity="0.98" />
+              <circle cx="24" cy="11" r="1.8" fill="#fff" />
+              <circle cx="25.5" cy="11" r="0.8" fill="#222" />
+
+              <!-- wordmark text -->
+              <text x="44" y="20" font-family="Unbounded, system-ui, -apple-system, 'Segoe UI', Roboto, Arial" font-weight="800" font-size="14" fill="#FF4545">CHIRPLEY</text>
+            </g>
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <div class="landing-main" aria-hidden="false">
+      <div class="illustration">
+        <div class="egg-bomb">
+          <div class="fuse"></div>
+          <div class="spark-glow"></div>
+          <div class="smoke-container">
+            <div class="smoke">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="headline">
+        <h1>
+          <span>Chirpley is the world's first automated,</span>
+          <span>peer-to-peer, all-in-one influencer marketplace</span>
+          <span>specifically focussed on nano and micro</span>
+          <span>influencers. Chirpley will provide marketers with</span>
+          <span>the freedom to act fast and effectively</span>
+        </h1>
+      </div>
+
+      <button class="cta-button">Get Started Now</button>
+    </div>
+  </div>
+
+  <main style="padding-top:96px;">
+    <header class="blog-hero">
+      <h1>Chirpley Blog</h1>
+      <p>News, product updates, and best practices for micro & nano influencer marketing.</p>
+    </header>
+
+    <section class="blog-wrap">
+      <section class="blog-list" aria-label="Latest posts">
+        <article class="post-card" data-index="1">
+          <div class="card-surface">
+            <div class="post-meta">Announcement • <span class="post-date">Oct 30, 2025</span></div>
+            <h2 class="post-title">Welcome to Chirpley</h2>
+            <p class="post-excerpt">We launched Chirpley to make influencer marketing accessible to every brand. Read how to get started, what to expect, and our guiding principles.</p>
+            <a class="post-cta" href="posts/welcome-to-chirpley.html">Read more</a>
+          </div>
+        </article>
+
+        <article class="post-card" data-index="2">
+          <div class="card-surface">
+            <div class="post-meta">Product • <span class="post-date">Oct 28, 2025</span></div>
+            <h2 class="post-title">New Campaign Analytics</h2>
+            <p class="post-excerpt">We shipped enhanced campaign analytics including engagement funnels and influencer performance breakdowns. See the key metrics and how to use them.</p>
+            <a class="post-cta" href="posts/product-update.html">Read more</a>
+          </div>
+        </article>
+
+        <article class="post-card" data-index="3">
+          <div class="card-surface">
+            <div class="post-meta">Guide • <span class="post-date">Oct 10, 2025</span></div>
+            <h2 class="post-title">Best Practices for Nano-Influencer Campaigns</h2>
+            <p class="post-excerpt">Short, tactical tips on creative briefs, incentives, and measuring success when working with nano-influencers.</p>
+            <a class="post-cta" href="posts/nano-influencer-guide.html">Read more</a>
+          </div>
+        </article>
+      </section>
+    </section>
+  </main>
+
+  <footer style="padding:3rem 5%;text-align:center;color:#FF4545;font-weight:900;">© 2025 CHIRPLEY. ALL RIGHTS RESERVED.</footer>
+  <!-- font preview toolbar removed; medium size applied -->
+  <script>
+  // 3D tilt + reveal module for blog cards (lightweight, no deps)
+  (function(){
+    const cards = document.querySelectorAll('.post-card');
+    if(!cards || !cards.length) return;
+
+    const lerp = (a,b,t)=> a + (b-a)*t;
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+    const state = new WeakMap();
+
+    cards.forEach(card => {
+      state.set(card, { rx:0, ry:0, s:1, target: {rx:0, ry:0, s:1} });
+      card.addEventListener('mousemove', onMove);
+      card.addEventListener('mouseleave', onLeave);
+      // touch support: small tilt on touchstart
+      card.addEventListener('touchstart', (e)=>{ if(e.touches && e.touches[0]) onMove(e.touches[0]); }, {passive:true});
+      card.addEventListener('touchend', onLeave);
+    });
+
+    function onMove(e){
+      const card = e.currentTarget || e.target.closest('.post-card');
+      if(!card) return;
+      const rect = card.getBoundingClientRect();
+      const cx = rect.left + rect.width/2;
+      const cy = rect.top + rect.height/2;
+      const nx = (e.clientX - cx) / (rect.width/2);
+      const ny = (e.clientY - cy) / (rect.height/2);
+      const rx = clamp(ny * 12, -14, 14); // rotateX (tilt up/down)
+      const ry = clamp(-nx * 12, -14, 14); // rotateY (tilt left/right)
+      const s = 1.03;
+      const st = state.get(card);
+      st.target = { rx, ry, s };
+      startLoop();
+    }
+
+    function onLeave(e){
+      const card = e.currentTarget || e.target.closest('.post-card');
+      if(!card) return;
+      const st = state.get(card);
+      st.target = { rx:0, ry:0, s:1 };
+      startLoop();
+    }
+
+    let raf = null;
+    function startLoop(){ if(raf) return; raf = requestAnimationFrame(loop); }
+
+    function loop(){ raf = null; let any=false;
+      cards.forEach(card => {
+        const st = state.get(card);
+        st.rx = lerp(st.rx, st.target.rx, 0.14);
+        st.ry = lerp(st.ry, st.target.ry, 0.14);
+        st.s = lerp(st.s, st.target.s, 0.12);
+        const tz = (st.s - 1) * 80; // translateZ amount
+        card.style.transform = `perspective(1400px) rotateX(${st.rx}deg) rotateY(${st.ry}deg) translateZ(${tz}px) scale(${st.s})`;
+        if(Math.abs(st.rx - st.target.rx) > 0.02 || Math.abs(st.ry - st.target.ry) > 0.02 || Math.abs(st.s - st.target.s) > 0.005) any = true;
+      });
+      if(any) raf = requestAnimationFrame(loop);
+    }
+
+    // reveal on scroll
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(en => {
+        if(en.isIntersecting){ en.target.classList.add('in-view'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12 });
+
+    cards.forEach(c => io.observe(c));
+  })();
+  </script>
+  
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Checkout — CHIRPLEY</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Simple, focused checkout styles that blend with site theme */
+    body{background: linear-gradient(180deg,#fff6f4,#ffe8d6); color:#333; font-family: Arial, sans-serif;}
+    .checkout-wrap{max-width:920px;margin:4rem auto;padding:2.4rem;background:#fff;border-radius:18px;box-shadow:0 30px 90px rgba(0,0,0,0.08)}
+    .checkout-row{display:flex;gap:2rem;align-items:flex-start}
+    .checkout-left{flex:1}
+    .checkout-right{width:360px}
+    h1{color:#FF4545;margin-bottom:0.6rem}
+    .plan-pill{display:inline-block;padding:8px 14px;border-radius:12px;background:linear-gradient(90deg,#FF7B6B,#FF5A4A);color:#fff;font-weight:900;margin-bottom:1rem}
+    label{display:block;font-weight:700;margin-top:12px;color:#444}
+    input[type=text], input[type=email], input[type=tel]{width:100%;padding:12px 14px;border-radius:10px;border:1px solid #eee;margin-top:8px;font-size:1rem}
+    .small{font-size:0.95rem;color:#666;margin-top:6px}
+    .pay-btn{display:inline-block;padding:14px 30px;background:#FF4545;color:#fff;border-radius:40px;border:none;font-weight:900;cursor:pointer;margin-top:18px}
+    .summary{background:linear-gradient(180deg,#fff,#fff7f6);padding:18px;border-radius:12px;border:1px solid rgba(255,90,74,0.04)}
+    .muted{color:#666}
+    .processing-overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.45);z-index:4000;opacity:0;pointer-events:none;transition:opacity 220ms}
+    .processing-overlay.show{opacity:1;pointer-events:auto}
+    .spinner{width:72px;height:72px;border-radius:50%;border:8px solid rgba(255,255,255,0.18);border-top-color:#fff;animation:spin 1s linear infinite;box-shadow:0 6px 20px rgba(0,0,0,0.3)}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .success-bubble{background:#fff;padding:18px;border-radius:12px;text-align:center}
+    @media (max-width:900px){.checkout-row{flex-direction:column}.checkout-right{width:100%}}
+  </style>
+</head>
+<body>
+  <div class="checkout-wrap">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <div>
+        <h1>Checkout</h1>
+        <div class="small muted">Secure payment — demo gateway</div>
+      </div>
+      <div class="plan-pill" id="plan-pill">Loading...</div>
+    </div>
+
+    <div class="checkout-row">
+      <div class="checkout-left">
+        <form id="checkout-form" novalidate>
+          <label for="name">Full name</label>
+          <input id="name" name="name" type="text" placeholder="Jane Doe" required>
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@company.com" required>
+
+          <!-- Payment method selector -->
+          <fieldset style="margin-top:12px;border:0;padding:0">
+            <legend style="font-weight:900;margin-bottom:8px;color:#444">Payment method</legend>
+            <label style="display:inline-flex;align-items:center;gap:8px;margin-right:12px"><input type="radio" name="pmethod" value="card" checked> Card</label>
+            <label style="display:inline-flex;align-items:center;gap:8px;margin-right:12px"><input type="radio" name="pmethod" value="upi"> UPI</label>
+            <label style="display:inline-flex;align-items:center;gap:8px;margin-right:12px"><input type="radio" name="pmethod" value="phonepe"> PhonePe</label>
+          </fieldset>
+
+          <!-- Card fields (visible when Card is selected) -->
+          <div id="card-fields">
+            <label for="card">Card number</label>
+            <input id="card" name="card" type="tel" placeholder="4242 4242 4242 4242" inputmode="numeric" autocomplete="cc-number">
+
+            <div style="display:flex;gap:12px">
+              <div style="flex:1">
+                <label for="exp">Expiry (MM/YY)</label>
+                <input id="exp" name="exp" type="text" placeholder="04/28">
+              </div>
+              <div style="width:120px">
+                <label for="cvc">CVC</label>
+                <input id="cvc" name="cvc" type="tel" placeholder="123" inputmode="numeric">
+              </div>
+            </div>
+          </div>
+
+          <!-- UPI panel (visible when UPI selected) -->
+          <div id="upi-panel" style="display:none;margin-top:14px">
+            <div style="font-weight:900;margin-bottom:6px">Pay with UPI</div>
+            <div class="small muted">Scan the QR with your UPI app or copy the UPI ID</div>
+            <div style="display:flex;gap:12px;align-items:center;margin-top:12px">
+              <img id="upi-qr" src="" alt="UPI QR" width="140" height="140" style="border-radius:8px;background:#fff;border:1px solid #f3f3f3" />
+              <div>
+                <div style="font-weight:900;margin-bottom:6px">UPI ID</div>
+                <div id="upi-id" style="font-weight:700;color:#FF4545">chirpley@upi</div>
+                <button type="button" id="copy-upi" style="margin-top:10px;padding:8px 12px;border-radius:8px;border:none;background:#FF7B6B;color:#fff;cursor:pointer">Copy UPI ID</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PhonePe panel (visible when PhonePe selected) -->
+          <div id="phonepe-panel" style="display:none;margin-top:14px">
+            <div style="font-weight:900;margin-bottom:6px">Pay with PhonePe</div>
+            <div class="small muted">Open PhonePe and confirm the payment (demo deep-link)</div>
+            <div style="margin-top:12px">
+              <button type="button" id="open-phonepe" style="padding:12px 18px;border-radius:10px;border:none;background:#1f8b53;color:#fff;cursor:pointer">Open PhonePe</button>
+            </div>
+          </div>
+
+          <div class="small muted" style="margin-top:12px">This is a demo payment page. No real payments are processed. Use any test card number or the provided UPI/PhonePe options to simulate a successful payment.</div>
+
+          <button class="pay-btn" id="payBtn" type="submit">Pay now</button>
+        </form>
+      </div>
+
+      <aside class="checkout-right">
+        <div class="summary">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div class="muted">Plan</div>
+              <div id="summary-plan" style="font-weight:900;color:#FF4545;font-size:1.25rem">Starter</div>
+            </div>
+            <div style="text-align:right">
+              <div class="muted">Amount</div>
+              <div id="summary-amount" style="font-weight:900;font-size:1.6rem;color:#FF4545">$0</div>
+            </div>
+          </div>
+          <hr style="border:none;border-top:1px dashed rgba(0,0,0,0.06);margin:14px 0">
+          <div class="muted">Summary</div>
+          <div id="summary-desc" style="margin-top:8px;color:#666">Access to plan features and dashboard.</div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="processing-overlay" id="processing">
+    <div class="success-bubble">
+      <div class="spinner"></div>
+      <div style="height:12px"></div>
+      <div style="font-weight:900;color:#fff;margin-top:8px">Processing payment...</div>
+    </div>
+  </div>
+
+  <script>
+    // Basic checkout simulation. Reads ?plan=starter|growth and updates UI.
+    const params = new URLSearchParams(window.location.search);
+    const plan = (params.get('plan') || 'starter').toLowerCase();
+    const planMap = {
+      starter: {title: 'Starter', amount: 19, desc: 'Access to nano influencers'},
+      growth: {title: 'Growth', amount: 69, desc: 'Advanced influencer matching & analytics'}
+    };
+    const p = planMap[plan] || planMap.starter;
+    document.getElementById('plan-pill').textContent = p.title;
+    document.getElementById('summary-plan').textContent = p.title;
+    document.getElementById('summary-amount').textContent = '$' + p.amount + ' /mo';
+    document.getElementById('summary-desc').textContent = p.desc;
+
+    const form = document.getElementById('checkout-form');
+    const processing = document.getElementById('processing');
+    const pmethodRadios = Array.from(document.querySelectorAll('input[name="pmethod"]'));
+    const cardFields = document.getElementById('card-fields');
+    const upiPanel = document.getElementById('upi-panel');
+    const phonepePanel = document.getElementById('phonepe-panel');
+    const upiQr = document.getElementById('upi-qr');
+    const upiIdEl = document.getElementById('upi-id');
+    const copyUpiBtn = document.getElementById('copy-upi');
+    const openPhonepeBtn = document.getElementById('open-phonepe');
+
+    // UPI data (demo). In real integrations this would be generated server-side
+    const upiId = 'chirpley@upi';
+    function upiUri(amount) {
+      // UPI deep-link string
+      return `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent('CHIRPLEY')}&am=${encodeURIComponent(amount)}&cu=INR`;
+    }
+    function upiQrSrc(amount){
+      const uri = upiUri(amount);
+      return 'https://chart.googleapis.com/chart?cht=qr&chs=220x220&chl=' + encodeURIComponent(uri) + '&chld=H|0';
+    }
+
+    // toggle panels based on selected method
+    function setPaymentMethod(m){
+      if (m === 'card'){
+        cardFields.style.display = '';
+        upiPanel.style.display = 'none';
+        phonepePanel.style.display = 'none';
+      } else if (m === 'upi'){
+        cardFields.style.display = 'none';
+        upiPanel.style.display = '';
+        phonepePanel.style.display = 'none';
+        upiIdEl.textContent = upiId;
+        upiQr.src = upiQrSrc(p.amount || p.amount);
+      } else if (m === 'phonepe'){
+        cardFields.style.display = 'none';
+        upiPanel.style.display = 'none';
+        phonepePanel.style.display = '';
+      }
+    }
+
+    pmethodRadios.forEach(r => r.addEventListener('change', () => setPaymentMethod(r.value)));
+    // initialize panels
+    setPaymentMethod(document.querySelector('input[name="pmethod"]:checked').value);
+
+    copyUpiBtn.addEventListener('click', () => {
+      navigator.clipboard && navigator.clipboard.writeText(upiId).then(()=>{
+        copyUpiBtn.textContent = 'Copied';
+        setTimeout(()=> copyUpiBtn.textContent = 'Copy UPI ID', 1500);
+      });
+    });
+
+    openPhonepeBtn.addEventListener('click', () => {
+      // Demo: attempt to open a UPI deep-link (PhonePe will handle on mobile if installed)
+      const uri = upiUri(p.amount || p.amount);
+      // try to open the URI — browsers may block; this is a demo
+      window.location.href = uri;
+    });
+
+    function validateCardNumber(num){
+      // simple Luhn-like quick check (not perfect) - accept if 12..19 digits
+      const digits = (num || '').replace(/\D/g,'');
+      return digits.length >= 12 && digits.length <= 19;
+    }
+
+    form.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const selectedMethod = document.querySelector('input[name="pmethod"]:checked').value;
+
+      // basic required checks for name/email
+      if (!name || !email){
+        alert('Please provide your name and email.');
+        return;
+      }
+
+      // if card flow, require card fields
+      if (selectedMethod === 'card'){
+        const card = (form.card && form.card.value || '').trim();
+        const exp = (form.exp && form.exp.value || '').trim();
+        const cvc = (form.cvc && form.cvc.value || '').trim();
+        if (!card || !exp || !cvc){
+          alert('Please complete all card fields.');
+          return;
+        }
+        if (!validateCardNumber(card)){
+          alert('Please enter a valid card number (demo check).');
+          return;
+        }
+      }
+
+      // For UPI/PhonePe we assume the user completed the action (scan/opened app) and proceed.
+      processing.classList.add('show');
+
+      setTimeout(() => {
+        // generate a fake transaction id
+        const tx = 'TX' + Math.random().toString(36).slice(2,10).toUpperCase();
+        const qs = new URLSearchParams({plan: p.title, amount: p.amount, tx});
+        window.location.href = 'checkout-success.html?' + qs.toString();
+      }, 1400);
+    });
+  </script>
+</body>
+</html>

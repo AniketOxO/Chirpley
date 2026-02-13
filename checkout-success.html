@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Payment Successful — CHIRPLEY</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body{background: linear-gradient(180deg,#fff6f4,#ffe8d6); font-family: Arial, sans-serif; color:#333}
+    .wrap{max-width:760px;margin:6rem auto;padding:2.6rem;background:#fff;border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,0.08);text-align:center}
+    .badge{display:inline-block;padding:10px 16px;border-radius:40px;background:linear-gradient(90deg,#FF7B6B,#FF5A4A);color:#fff;font-weight:900;margin-bottom:18px}
+    h1{color:#FF4545;margin-bottom:6px}
+    .muted{color:#666}
+    .receipt{margin-top:20px;text-align:left;padding:18px;border-radius:10px;background:#fff7f6;border:1px solid rgba(255,90,74,0.04)}
+    .cta{display:inline-block;margin-top:20px;padding:12px 28px;border-radius:40px;background:#FF4545;color:#fff;font-weight:900;text-decoration:none}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="badge">Payment Complete</div>
+    <h1>Thank you!</h1>
+    <div class="muted">Your payment has been processed (demo).</div>
+
+    <div class="receipt" id="receipt">
+      Loading receipt...
+    </div>
+
+    <a href="index.html" class="cta">Back to CHIRPLEY</a>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const plan = params.get('plan') || 'Starter';
+    const amount = params.get('amount') || '0';
+    const tx = params.get('tx') || (Math.random().toString(36).slice(2,10).toUpperCase());
+
+    const receipt = document.getElementById('receipt');
+    receipt.innerHTML = `
+      <div style="display:flex;justify-content:space-between;font-weight:900"><div>Plan</div><div>${plan}</div></div>
+      <div style="display:flex;justify-content:space-between;margin-top:8px"><div>Amount</div><div>$${amount} /mo</div></div>
+      <div style="display:flex;justify-content:space-between;margin-top:8px"><div>Transaction</div><div>${tx}</div></div>
+      <div style="margin-top:12px;color:#666">A receipt copy would be emailed to you in a real gateway integration.</div>
+    `;
+  </script>
+</body>
+</html>
